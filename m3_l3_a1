@@ -1,0 +1,39 @@
+import random
+
+
+def calculation(a,b):
+    return a-b
+
+snack_price = 10
+print("===Welcome to the Vending Machine===")
+print("We Accept: 1,2,5, and 10 rupee coins")
+print("We also accept 20, 50, 100, and 500 rupee notes")
+snack=input("Please select a snack: ")
+if(snack == "Chips"):
+    snack_price = 20
+else:
+    snack_price = random.randint(10, 100)
+total_inserted=0
+coins_inserted = 0
+print(f"Snack price is:{snack_price} rupees")
+
+while True:
+    coin=int(input("Please insert a coin/Note: "))
+    if coin not in [1, 2, 5, 10, 20, 50, 100, 500]:
+        print("Invalid Coin/Note inserted. Please insert a valid Coin/Note.")
+        continue
+    total_inserted += coin
+    print(f" Total Inserted: {total_inserted} rupees")
+    coins_inserted += 1
+    print(f"Total inserted: {coins_inserted} coin")
+    if total_inserted >= snack_price:
+        break
+
+change_due=calculation(total_inserted, snack_price)
+if change_due > 0:
+    print(f"Your change is: {change_due} rupees")
+
+print("====Vending Machine Bill====")
+print(f"Snack Price : {snack_price} rupees")
+print(f"Money Inserted : {total_inserted} rupees")
+print(f"Change Given: {change_due} rupees")
